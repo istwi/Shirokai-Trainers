@@ -31,7 +31,7 @@ data class PveRoute(val number: Int, val step: Int, val cooldownSeconds: Long, v
         val next = (state?.wins ?: 0) % 5 + 1
         if (step != next) return if (next == 1) startPrompt(number) else prompt
         val remaining = (state?.cooldowns?.get("cycle") ?: 0L) - now
-        if (remaining > 0) return "Rota em recarga por mais ${(remaining + 999) / 1000} s."
+        if (remaining > 0) return "Rota em recarga por mais ${formatRouteCooldown((remaining + 999) / 1000)}."
         return null
     }
 

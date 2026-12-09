@@ -49,6 +49,16 @@ class PveRouteTest {
         assertEquals(Int.MAX_VALUE, PveRoute(4, 1, 86400, 2.0).scaleExperience(Int.MAX_VALUE))
     }
 
+    @Test fun routeCooldownUsesReadablePortugueseTime() {
+        assertEquals("1 minuto", formatRouteCooldown(1))
+        assertEquals("30 minutos", formatRouteCooldown(1800))
+        assertEquals("1 hora", formatRouteCooldown(3599))
+        assertEquals("2 horas e 1 minuto", formatRouteCooldown(7201))
+        val progress = PlayerProgress(UUID.randomUUID())
+        progress.trainers["pve-route/1"] = TrainerProgress(cooldowns = mutableMapOf("cycle" to 3_600_000))
+        assertEquals("Rota em recarga por mais 1 hora.", PveRoute(1, 1, 3600, 1.25).missing(progress, 1000))
+    }
+
     @Test fun defeatResetsAllRouteProgressButKeepsExistingCooldowns() {
         val store = JsonStore(root)
         val player = UUID.randomUUID()
