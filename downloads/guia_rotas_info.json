@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "id": "guia_rotas_info",
+  "title": "&6&l✦ Aurélio, Guardião das Rotas",
+  "startPage": "inicio",
+  "timeoutSeconds": 120,
+  "pages": [
+    {
+      "id": "inicio",
+      "text": "&eOlá, %player%! Eu cuido dos desafios PvE. São quatro rotas, nesta ordem: &aFácil&e, &eMédia&e, &6Avançada&e e &cDifícil&e. Em cada uma, derrote os cinco treinadores na sequência.",
+      "buttons": [
+        { "id": "media", "label": "&eQuero fazer a Rota Média", "action": "page", "page": "rota_media" },
+        { "id": "regras", "label": "&6E se eu perder?", "action": "page", "page": "derrota" },
+        { "id": "sair", "label": "Entendi", "action": "close" }
+      ]
+    },
+    {
+      "id": "rota_media",
+      "text": "&ePara entrar na Rota Média, primeiro conclua a &aRota Fácil inteira&e: do treinador 1 ao 5. O mesmo vale para as seguintes: conclua a Média para liberar a Avançada, e a Avançada para liberar a Difícil.",
+      "buttons": [
+        { "id": "voltar", "label": "Voltar", "action": "page", "page": "inicio" },
+        { "id": "sair", "label": "Entendi", "action": "close" }
+      ]
+    },
+    {
+      "id": "derrota",
+      "text": "&cSe perder ou fugir em qualquer rota, sua sequência recomeça no treinador 1 da Rota Fácil. Você terá de completar as rotas novamente. As recargas continuam valendo: Fácil, 1 hora; Média, 3 horas; Avançada, 8 horas; Difícil, 24 horas. Espere a recarga terminar antes de tentar de novo.",
+      "buttons": [
+        { "id": "voltar", "label": "Voltar", "action": "page", "page": "inicio" },
+        { "id": "sair", "label": "Entendi", "action": "close" }
+      ]
+    }
+  ]
+}
