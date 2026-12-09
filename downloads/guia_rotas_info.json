@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
   "id": "guia_rotas_info",
-  "title": "&6&l✦ Aurélio",
+  "title": "&6&l✦ Guia das Rotas",
   "startPage": "inicio",
   "timeoutSeconds": 120,
   "pages": [
     {
       "id": "inicio",
-      "text": "&8Olá, %player%! Sou Aurélio. Quer conhecer as regras das quatro rotas PvE?",
+      "text": "&8Olá, %player%! Eu sou o guia das rotas PvE. Quer conhecer as regras dos desafios?",
       "vertical": true,
       "buttons": [
         { "id": "rotas", "label": "&fComo começar?", "action": "page", "page": "rotas" },
