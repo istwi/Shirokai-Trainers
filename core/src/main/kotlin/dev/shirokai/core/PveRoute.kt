@@ -3,6 +3,12 @@ package dev.shirokai.core
 data class PveRoute(val number: Int, val step: Int, val cooldownSeconds: Long, val experienceMultiplier: Double) {
     val key: String get() = "pve-route/$number"
     private val prompt: String get() = promptFor(number)
+    private fun startPrompt(route: Int): String = listOf(
+        "§aVolte ao início da Rota Fácil.",
+        "§eVolte ao início da Rota Média.",
+        "§6Volte ao início da Rota Avançada.",
+        "§cVolte ao início da Rota Difícil."
+    )[route - 1]
 
     private fun promptFor(route: Int): String = listOf(
         "§aDesafie o próximo treinador da Rota Fácil.",
@@ -19,13 +25,14 @@ data class PveRoute(val number: Int, val step: Int, val cooldownSeconds: Long, v
 
     fun missing(progress: PlayerProgress, now: Long): String? {
         if (number > 1 && progress.trainers["pve-route/${number - 1}"]?.firstWin == null) {
-            return promptFor(number - 1)
+            return startPrompt(1)
         }
         val state = progress.trainers[key]
+        val next = (state?.wins ?: 0) % 5 + 1
+        if (step != next) return if (next == 1) startPrompt(number) else prompt
         val remaining = (state?.cooldowns?.get("cycle") ?: 0L) - now
         if (remaining > 0) return "Rota em recarga por mais ${(remaining + 999) / 1000} s."
-        val next = (state?.wins ?: 0) % 5 + 1
-        return if (step == next) null else prompt
+        return null
     }
 
     fun recordWin(progress: PlayerProgress, now: Long) {

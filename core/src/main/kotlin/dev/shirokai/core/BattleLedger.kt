@@ -50,11 +50,23 @@ class BattleLedger(private val store: JsonStore, private val rewards: RewardEngi
                     Outcome.WIN -> if (route.missing(progress, result.finished) == null) {
                         route.recordWin(progress, result.finished)
                     }
-                    Outcome.LOSS -> progress.trainers.forEach { (key, state) ->
-                        if (key in setOf("pve-route/1", "pve-route/2", "pve-route/3", "pve-route/4")) {
-                            state.wins = 0
-                            state.firstWin = null
+                    Outcome.LOSS -> {
+                        progress.trainers.forEach { (key, state) ->
+                            if (key in setOf("pve-route/1", "pve-route/2", "pve-route/3", "pve-route/4")) {
+                                state.wins = 0
+                                state.firstWin = null
+                            }
                         }
+                        val routeOne = progress.trainers.getOrPut("pve-route/1") { TrainerProgress() }
+                        routeOne.cooldowns["cycle"] = maxOf(
+                            routeOne.cooldowns["cycle"] ?: 0L,
+                            result.finished + 3_600_000L
+                        )
+                        val current = progress.trainers.getOrPut(route.key) { TrainerProgress() }
+                        current.cooldowns["cycle"] = maxOf(
+                            current.cooldowns["cycle"] ?: 0L,
+                            result.finished + route.cooldownSeconds * 1000
+                        )
                     }
                     else -> Unit
                 }
