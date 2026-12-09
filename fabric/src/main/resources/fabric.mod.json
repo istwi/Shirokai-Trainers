@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "shirokai_trainers",
   "version": "${version}",
-  "name": "Shirokai Trainers",
+  "name": "Zorykai Trainers",
   "description": "Treinadores configuráveis com batalhas reais do Cobblemon.",
   "environment": "server",
   "entrypoints": {"main": ["dev.shirokai.fabric.ShirokaiTrainers"]},

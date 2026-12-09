@@ -1,0 +1,217 @@
+{
+  "id": "rota_1_npc_1",
+  "name": "Rota 1 • Normal",
+  "enabled": true,
+  "simultaneous": true,
+  "gym": false,
+  "automaticDifficulty": false,
+  "schemaVersion": 1,
+  "route": {
+    "number": 1,
+    "step": 1,
+    "cooldownSeconds": 3600,
+    "experienceMultiplier": 1.25
+  },
+  "difficulties": [
+    {
+      "id": "normal",
+      "team": [
+        {
+          "species": "cobblemon:rattata",
+          "level": 25,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "runaway",
+          "moves": [
+            "hyperfang",
+            "tackle",
+            "quickattack",
+            "crunch"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:sentret",
+          "level": 25,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "runaway",
+          "moves": [
+            "slam",
+            "scratch",
+            "quickattack",
+            "furyswipes"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:zigzagoon",
+          "level": 26,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "pickup",
+          "moves": [
+            "takedown",
+            "headbutt",
+            "covet",
+            "tackle"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:bidoof",
+          "level": 26,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "simple",
+          "moves": [
+            "hyperfang",
+            "headbutt",
+            "tackle",
+            "crunch"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:pidgeotto",
+          "level": 27,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "keeneye",
+          "moves": [
+            "tackle",
+            "quickattack",
+            "gust",
+            "twister"
+          ],
+          "shiny": false
+        }
+      ],
+      "requirements": {},
+      "cooldownSeconds": 0,
+      "skill": 1,
+      "battleRules": [
+        "Bag Clause"
+      ],
+      "lossRewards": [],
+      "winRewards": [
+        {
+          "id": "premios_vitoria",
+          "mode": "INDEPENDENT",
+          "rewards": [
+            {
+              "id": "dollars",
+              "kind": "COMMAND",
+              "value": "eco deposit 3000 impactor:dollars %player%",
+              "amount": 1,
+              "enabled": true,
+              "chance": 100,
+              "weight": 1,
+              "repeatable": true,
+              "required_scoreboard": {},
+              "required_previous_victories": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": {
+    "first": [
+      "&ePronto para a Rota PvE?"
+    ],
+    "start": [
+      "&eVamos batalhar!"
+    ],
+    "win": [
+      "&aVitória registrada!"
+    ],
+    "loss": [
+      "&cTente novamente."
+    ],
+    "cooldown": [
+      "&cAguarde a recarga da rota."
+    ],
+    "rematch": [
+      "&eVamos batalhar novamente!"
+    ],
+    "requirements": [
+      "&cConclua os desafios anteriores."
+    ]
+  }
+}

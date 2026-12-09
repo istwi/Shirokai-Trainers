@@ -1,0 +1,252 @@
+{
+  "id": "rota_3_npc_2",
+  "name": "Rota 3 • Rain Team",
+  "enabled": true,
+  "simultaneous": true,
+  "gym": false,
+  "automaticDifficulty": false,
+  "schemaVersion": 1,
+  "route": {
+    "number": 3,
+    "step": 2,
+    "cooldownSeconds": 28800,
+    "experienceMultiplier": 1.75
+  },
+  "difficulties": [
+    {
+      "id": "normal",
+      "team": [
+        {
+          "species": "cobblemon:pelipper",
+          "level": 75,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 128,
+            "special_defence": 0,
+            "speed": 128
+          },
+          "nature": "bold",
+          "ability": "drizzle",
+          "moves": [
+            "hurricane",
+            "surf",
+            "uturn",
+            "roost"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:damp_rock"
+        },
+        {
+          "species": "cobblemon:barraskewda",
+          "level": 75,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 128,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 128
+          },
+          "nature": "adamant",
+          "ability": "swiftswim",
+          "moves": [
+            "liquidation",
+            "flipturn",
+            "closecombat",
+            "psychicfangs"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:choice_band"
+        },
+        {
+          "species": "cobblemon:kingdra",
+          "level": 76,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 128,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 128
+          },
+          "nature": "modest",
+          "ability": "swiftswim",
+          "moves": [
+            "hydropump",
+            "dracometeor",
+            "hurricane",
+            "surf"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:choice_specs"
+        },
+        {
+          "species": "cobblemon:archaludon",
+          "level": 77,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 128,
+            "special_defence": 0,
+            "speed": 128
+          },
+          "nature": "modest",
+          "ability": "stamina",
+          "moves": [
+            "electroshot",
+            "dracometeor",
+            "flashcannon",
+            "bodypress"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:assault_vest"
+        },
+        {
+          "species": "cobblemon:rillaboom",
+          "level": 78,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 128,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 128
+          },
+          "nature": "adamant",
+          "ability": "grassysurge",
+          "moves": [
+            "grassyglide",
+            "woodhammer",
+            "uturn",
+            "knockoff"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:choice_band"
+        },
+        {
+          "species": "cobblemon:irontreads",
+          "level": 78,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 128,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 128
+          },
+          "nature": "jolly",
+          "ability": "quarkdrive",
+          "moves": [
+            "earthquake",
+            "rapidspin",
+            "ironhead",
+            "stealthrock"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:leftovers"
+        }
+      ],
+      "requirements": {},
+      "cooldownSeconds": 0,
+      "skill": 4,
+      "battleRules": [
+        "Bag Clause"
+      ],
+      "lossRewards": [],
+      "winRewards": [
+        {
+          "id": "premios_vitoria",
+          "mode": "INDEPENDENT",
+          "rewards": [
+            {
+              "id": "dollars",
+              "kind": "COMMAND",
+              "value": "eco deposit 8000 impactor:dollars %player%",
+              "amount": 1,
+              "enabled": true,
+              "chance": 100,
+              "weight": 1,
+              "repeatable": true,
+              "required_scoreboard": {},
+              "required_previous_victories": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": {
+    "first": [
+      "&ePronto para a Rota PvE?"
+    ],
+    "start": [
+      "&eVamos batalhar!"
+    ],
+    "win": [
+      "&aVitória registrada!"
+    ],
+    "loss": [
+      "&cTente novamente."
+    ],
+    "cooldown": [
+      "&cAguarde a recarga da rota."
+    ],
+    "rematch": [
+      "&eVamos batalhar novamente!"
+    ],
+    "requirements": [
+      "&cConclua os desafios anteriores."
+    ]
+  }
+}

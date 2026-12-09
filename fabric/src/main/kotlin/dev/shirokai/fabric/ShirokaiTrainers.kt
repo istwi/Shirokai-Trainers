@@ -3,6 +3,7 @@ package dev.shirokai.fabric
 import com.cobblemon.mod.common.Cobblemon
 import com.cobblemon.mod.common.api.events.CobblemonEvents
 import com.cobblemon.mod.common.battles.*
+import com.cobblemon.mod.common.api.pokemon.experience.BattleExperienceSource
 import com.cobblemon.mod.common.battles.actor.PlayerBattleActor
 import com.cobblemon.mod.common.battles.pokemon.BattlePokemon
 import com.google.gson.GsonBuilder
@@ -52,10 +53,18 @@ class ShirokaiTrainers : ModInitializer {
             ledger.sessions.values.toList().forEach { finish(it.id, Outcome.ABORTED) }
         }
         CommandRegistrationCallback.EVENT.register { dispatcher, _, _ -> TrainerCommands(this).register(dispatcher) }
+        CobblemonEvents.EXPERIENCE_GAINED_EVENT_PRE.subscribe { event ->
+            val battle = (event.source as? BattleExperienceSource)?.battle ?: return@subscribe
+            val session = ledger.sessions[battle.battleId] ?: return@subscribe
+            if (event.pokemon.getOwnerUUID() == session.player) {
+                session.trainer.route?.let { event.experience = it.scaleExperience(event.experience) }
+            }
+        }
         CobblemonEvents.BATTLE_VICTORY.subscribe { event ->
             if (::server.isInitialized) server.execute {
                 val session = ledger.sessions[event.battle.battleId] ?: return@execute
                 val outcome = when {
+                    event.battle.fled -> Outcome.LOSS
                     event.winners.any { it.uuid == session.player } -> Outcome.WIN
                     event.losers.any { it.uuid == session.player } -> Outcome.LOSS
                     else -> Outcome.ABORTED
@@ -130,8 +139,19 @@ class ShirokaiTrainers : ModInitializer {
     }
     fun reload() {
         // Load and validate the entire replacement before swapping any live configuration.
-        val loaded = store.loadTrainers(::validate)
+        val loaded = store.loadTrainers { trainer -> if (trainer.route == null) validate(trainer) }
+            .mapValues { (_, trainer) ->
+                if (trainer.route == null || !trainer.enabled) trainer else try {
+                    validate(trainer)
+                    trainer
+                } catch (e: Exception) {
+                    log.error("Rota PvE: treinador {} indisponível por incompatibilidade; definição preservada", trainer.id, e)
+                    trainer.copy(enabled = false)
+                }
+            }
+        val npcConfiguration = npcs.readConfiguration()
         trainers = loaded
+        npcs.installConfiguration(npcConfiguration)
         log.info("Configuração carregada: {} lutas", trainers.size)
     }
     fun context(player: ServerPlayer, progress: PlayerProgress = store.loadPlayer(player.uuid)): PlayerContext {
@@ -141,7 +161,7 @@ class ShirokaiTrainers : ModInitializer {
         val gyms = trainers.values.count { it.gym && (progress.trainers[it.id]?.wins ?: 0) > 0 }
         return PlayerContext(player.uuid, player.scoreboardName, progress, scores, gyms) { Permissions.check(player, it, false) }
     }
-    fun challenge(player: ServerPlayer, id: String, difficultyId: String?) {
+    fun challenge(player: ServerPlayer, id: String, difficultyId: String?, sourceNpc: com.cobblemon.mod.common.entity.npc.NPCEntity? = null) {
         require(player.isAlive && !player.isSpectator) { "Não é possível desafiar nesse estado" }
         val t = trainers[id] ?: error("Treinador inexistente")
         require(t.enabled) { "Treinador desativado" }
@@ -149,6 +169,7 @@ class ShirokaiTrainers : ModInitializer {
         require(ledger.sessions.values.none { it.player == player.uuid }) { "Resultado anterior ainda em processamento" }
         require(t.simultaneous || ledger.sessions.values.none { it.trainer.id == id }) { "Treinador ocupado" }
         val ctx = context(player)
+        t.route?.missing(ctx.progress, System.currentTimeMillis())?.let { error(it) }
         val d = if (difficultyId != null) t.difficulties.find { it.id == difficultyId } ?: error("Dificuldade inexistente")
             else if (t.automaticDifficulty) t.difficulties.lastOrNull { it.requirements.missing(ctx) == null }
                 ?: error(t.difficulties.first().requirements.missing(ctx) ?: "Nenhuma dificuldade disponível")
@@ -203,7 +224,7 @@ class ShirokaiTrainers : ModInitializer {
             ledger.finish(id, outcome, ctx, System.currentTimeMillis())
             log.info("Batalha encerrada: {} jogador={} resultado={}", id, session.player, outcome)
             if (player != null) {
-                if (outcome == Outcome.WIN || outcome == Outcome.LOSS) say(player, session.trainer, if (outcome == Outcome.WIN) "win" else "loss")
+                if (outcome == Outcome.WIN || outcome == Outcome.LOSS || outcome == Outcome.FLED) say(player, session.trainer, if (outcome == Outcome.WIN) "win" else "loss")
                 deliver(player)
             }
         } catch (e: Exception) {

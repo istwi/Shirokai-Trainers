@@ -1,0 +1,222 @@
+{
+  "id": "rota_2_npc_1",
+  "name": "Rota 2 • Elétrico",
+  "enabled": true,
+  "simultaneous": true,
+  "gym": false,
+  "automaticDifficulty": false,
+  "schemaVersion": 1,
+  "route": {
+    "number": 2,
+    "step": 1,
+    "cooldownSeconds": 10800,
+    "experienceMultiplier": 1.5
+  },
+  "difficulties": [
+    {
+      "id": "normal",
+      "team": [
+        {
+          "species": "cobblemon:luxray",
+          "level": 46,
+          "ivs": {
+            "hp": 20,
+            "attack": 20,
+            "defence": 20,
+            "special_attack": 20,
+            "special_defence": 20,
+            "speed": 20
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 80,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 48
+          },
+          "nature": "adamant",
+          "ability": "rivalry",
+          "moves": [
+            "supercellslam",
+            "superpower",
+            "gigaimpact",
+            "wildcharge"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:sitrus_berry"
+        },
+        {
+          "species": "cobblemon:ampharos",
+          "level": 46,
+          "ivs": {
+            "hp": 20,
+            "attack": 20,
+            "defence": 20,
+            "special_attack": 20,
+            "special_defence": 20,
+            "speed": 20
+          },
+          "evs": {
+            "hp": 48,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 80,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "modest",
+          "ability": "static",
+          "moves": [
+            "zapcannon",
+            "meteorbeam",
+            "hyperbeam",
+            "thunder"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:sitrus_berry"
+        },
+        {
+          "species": "cobblemon:electabuzz",
+          "level": 47,
+          "ivs": {
+            "hp": 20,
+            "attack": 20,
+            "defence": 20,
+            "special_attack": 20,
+            "special_defence": 20,
+            "speed": 20
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 80,
+            "special_defence": 0,
+            "speed": 48
+          },
+          "nature": "modest",
+          "ability": "static",
+          "moves": [
+            "zapcannon",
+            "hyperbeam",
+            "focusblast",
+            "thunder"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:oran_berry"
+        },
+        {
+          "species": "cobblemon:raichu",
+          "level": 48,
+          "ivs": {
+            "hp": 20,
+            "attack": 20,
+            "defence": 20,
+            "special_attack": 20,
+            "special_defence": 20,
+            "speed": 20
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 80,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 48
+          },
+          "nature": "adamant",
+          "ability": "static",
+          "moves": [
+            "volttackle",
+            "skullbash",
+            "focuspunch",
+            "wildcharge"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:oran_berry"
+        },
+        {
+          "species": "cobblemon:manectric",
+          "level": 49,
+          "ivs": {
+            "hp": 20,
+            "attack": 20,
+            "defence": 20,
+            "special_attack": 20,
+            "special_defence": 20,
+            "speed": 20
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 80,
+            "special_defence": 0,
+            "speed": 48
+          },
+          "nature": "modest",
+          "ability": "static",
+          "moves": [
+            "thunder",
+            "overheat",
+            "hyperbeam",
+            "thunderbolt"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:oran_berry"
+        }
+      ],
+      "requirements": {},
+      "cooldownSeconds": 0,
+      "skill": 2,
+      "battleRules": [
+        "Bag Clause"
+      ],
+      "lossRewards": [],
+      "winRewards": [
+        {
+          "id": "premios_vitoria",
+          "mode": "INDEPENDENT",
+          "rewards": [
+            {
+              "id": "dollars",
+              "kind": "COMMAND",
+              "value": "eco deposit 5000 impactor:dollars %player%",
+              "amount": 1,
+              "enabled": true,
+              "chance": 100,
+              "weight": 1,
+              "repeatable": true,
+              "required_scoreboard": {},
+              "required_previous_victories": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": {
+    "first": [
+      "&ePronto para a Rota PvE?"
+    ],
+    "start": [
+      "&eVamos batalhar!"
+    ],
+    "win": [
+      "&aVitória registrada!"
+    ],
+    "loss": [
+      "&cTente novamente."
+    ],
+    "cooldown": [
+      "&cAguarde a recarga da rota."
+    ],
+    "rematch": [
+      "&eVamos batalhar novamente!"
+    ],
+    "requirements": [
+      "&cConclua os desafios anteriores."
+    ]
+  }
+}

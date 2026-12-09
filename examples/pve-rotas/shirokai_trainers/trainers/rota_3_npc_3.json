@@ -1,0 +1,252 @@
+{
+  "id": "rota_3_npc_3",
+  "name": "Rota 3 • Sun Team",
+  "enabled": true,
+  "simultaneous": true,
+  "gym": false,
+  "automaticDifficulty": false,
+  "schemaVersion": 1,
+  "route": {
+    "number": 3,
+    "step": 3,
+    "cooldownSeconds": 28800,
+    "experienceMultiplier": 1.75
+  },
+  "difficulties": [
+    {
+      "id": "normal",
+      "team": [
+        {
+          "species": "cobblemon:torkoal",
+          "level": 79,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 128,
+            "attack": 0,
+            "defence": 128,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "bold",
+          "ability": "drought",
+          "moves": [
+            "lavaplume",
+            "stealthrock",
+            "rapidspin",
+            "yawn"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:heat_rock"
+        },
+        {
+          "species": "cobblemon:venusaur",
+          "level": 79,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 128,
+            "special_defence": 0,
+            "speed": 128
+          },
+          "nature": "modest",
+          "ability": "chlorophyll",
+          "moves": [
+            "growth",
+            "gigadrain",
+            "sludgebomb",
+            "weatherball"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:life_orb"
+        },
+        {
+          "species": "cobblemon:greattusk",
+          "level": 80,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 128,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 128
+          },
+          "nature": "jolly",
+          "ability": "protosynthesis",
+          "moves": [
+            "headlongrush",
+            "closecombat",
+            "rapidspin",
+            "knockoff"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:heavy_duty_boots"
+        },
+        {
+          "species": "cobblemon:walkingwake",
+          "level": 81,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 128,
+            "special_defence": 0,
+            "speed": 128
+          },
+          "nature": "timid",
+          "ability": "protosynthesis",
+          "moves": [
+            "hydrosteam",
+            "dracometeor",
+            "flamethrower",
+            "dragonpulse"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:choice_specs"
+        },
+        {
+          "species": "cobblemon:hatterene",
+          "level": 82,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 128,
+            "special_defence": 0,
+            "speed": 128
+          },
+          "nature": "quiet",
+          "ability": "magicbounce",
+          "moves": [
+            "trickroom",
+            "dazzlinggleam",
+            "psyshock",
+            "mysticalfire"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:leftovers"
+        },
+        {
+          "species": "cobblemon:ceruledge",
+          "level": 82,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 128,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 128
+          },
+          "nature": "jolly",
+          "ability": "flashfire",
+          "moves": [
+            "bitterblade",
+            "shadowsneak",
+            "swordsdance",
+            "closecombat"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:life_orb"
+        }
+      ],
+      "requirements": {},
+      "cooldownSeconds": 0,
+      "skill": 4,
+      "battleRules": [
+        "Bag Clause"
+      ],
+      "lossRewards": [],
+      "winRewards": [
+        {
+          "id": "premios_vitoria",
+          "mode": "INDEPENDENT",
+          "rewards": [
+            {
+              "id": "dollars",
+              "kind": "COMMAND",
+              "value": "eco deposit 10000 impactor:dollars %player%",
+              "amount": 1,
+              "enabled": true,
+              "chance": 100,
+              "weight": 1,
+              "repeatable": true,
+              "required_scoreboard": {},
+              "required_previous_victories": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": {
+    "first": [
+      "&ePronto para a Rota PvE?"
+    ],
+    "start": [
+      "&eVamos batalhar!"
+    ],
+    "win": [
+      "&aVitória registrada!"
+    ],
+    "loss": [
+      "&cTente novamente."
+    ],
+    "cooldown": [
+      "&cAguarde a recarga da rota."
+    ],
+    "rematch": [
+      "&eVamos batalhar novamente!"
+    ],
+    "requirements": [
+      "&cConclua os desafios anteriores."
+    ]
+  }
+}

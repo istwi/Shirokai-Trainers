@@ -77,7 +77,7 @@ class TrainerMenus(private val mod: ShirokaiTrainers) {
         require(mod.admin(player.createCommandSourceStack()))
         val entries = mod.npcs.records.values.filterNot { it.removed }.sortedBy { it.id }
         val buttons = entries.drop(page * 45).take(45).mapIndexed { i, r ->
-            i to Button(Items.PLAYER_HEAD, "${r.id} → ${r.trainer ?: if (r.clickCommand != null) "comando" else "sem treinador"}") { npcAdmin(player, r.id) }
+            i to Button(Items.PLAYER_HEAD, "${r.id} → ${r.dialogue?.let { "diálogo: $it" } ?: r.trainer ?: if (r.clickCommand != null) "comando" else "sem treinador"}") { npcAdmin(player, r.id) }
         }.toMap().toMutableMap()
         if (page > 0) buttons[45] = Button(Items.ARROW, "Anterior") { npcs(player, page - 1) }
         if (entries.size > (page + 1) * 45) buttons[53] = Button(Items.ARROW, "Próxima") { npcs(player, page + 1) }
@@ -132,6 +132,16 @@ class TrainerMenus(private val mod: ShirokaiTrainers) {
             28 to Button(Items.SHEARS, "Desvincular, preservando entidade") { run("unlink $id"); npcs(player) },
             49 to Button(Items.ARROW, "Voltar") { npcs(player) }
         )
+        buttons[21] = Button(Items.WRITTEN_BOOK, "Diálogo Cobblemon: ${r.dialogue ?: "desativado"}") {
+            choose(player, "Selecionar diálogo", mod.npcs.dialogues.definitions.keys.sorted().map { it to it },
+                { npcAdmin(player, id) }, { run("dialogue $id $it"); npcAdmin(player, id) })
+        }
+        buttons[22] = Button(Items.BARRIER, "Desativar diálogo e restaurar clique anterior") {
+            run("dialogue $id off"); npcAdmin(player, id)
+        }
+        if (r.dialogue != null) buttons[23] = Button(Items.ENDER_EYE, "Testar diálogo (perto do NPC)") {
+            run("dialogue-preview $id")
+        }
         if (r.trainer == null) {
             listOf(18, 19, 20).forEach { buttons.remove(it) }
             buttons[30] = Button(Items.COMMAND_BLOCK, "Comando: ${r.clickCommand?.executor ?: "nenhum"}") {

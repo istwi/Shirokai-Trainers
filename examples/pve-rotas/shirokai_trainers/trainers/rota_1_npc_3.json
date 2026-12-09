@@ -1,0 +1,217 @@
+{
+  "id": "rota_1_npc_3",
+  "name": "Rota 1 • Água",
+  "enabled": true,
+  "simultaneous": true,
+  "gym": false,
+  "automaticDifficulty": false,
+  "schemaVersion": 1,
+  "route": {
+    "number": 1,
+    "step": 3,
+    "cooldownSeconds": 3600,
+    "experienceMultiplier": 1.25
+  },
+  "difficulties": [
+    {
+      "id": "normal",
+      "team": [
+        {
+          "species": "cobblemon:psyduck",
+          "level": 31,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "damp",
+          "moves": [
+            "waterpulse",
+            "watergun",
+            "bubble",
+            "aquatail"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:poliwag",
+          "level": 31,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "waterabsorb",
+          "moves": [
+            "bubblebeam",
+            "watergun",
+            "bubble",
+            "bodyslam"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:buizel",
+          "level": 32,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "swiftswim",
+          "moves": [
+            "aquajet",
+            "watergun",
+            "whirlpool",
+            "tackle"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:wooper",
+          "level": 33,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "damp",
+          "moves": [
+            "aquatail",
+            "muddywater",
+            "mudshot",
+            "watergun"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:azumarill",
+          "level": 34,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "thickfat",
+          "moves": [
+            "bubblebeam",
+            "watergun",
+            "bubble",
+            "playrough"
+          ],
+          "shiny": false
+        }
+      ],
+      "requirements": {},
+      "cooldownSeconds": 0,
+      "skill": 1,
+      "battleRules": [
+        "Bag Clause"
+      ],
+      "lossRewards": [],
+      "winRewards": [
+        {
+          "id": "premios_vitoria",
+          "mode": "INDEPENDENT",
+          "rewards": [
+            {
+              "id": "dollars",
+              "kind": "COMMAND",
+              "value": "eco deposit 5000 impactor:dollars %player%",
+              "amount": 1,
+              "enabled": true,
+              "chance": 100,
+              "weight": 1,
+              "repeatable": true,
+              "required_scoreboard": {},
+              "required_previous_victories": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": {
+    "first": [
+      "&ePronto para a Rota PvE?"
+    ],
+    "start": [
+      "&eVamos batalhar!"
+    ],
+    "win": [
+      "&aVitória registrada!"
+    ],
+    "loss": [
+      "&cTente novamente."
+    ],
+    "cooldown": [
+      "&cAguarde a recarga da rota."
+    ],
+    "rematch": [
+      "&eVamos batalhar novamente!"
+    ],
+    "requirements": [
+      "&cConclua os desafios anteriores."
+    ]
+  }
+}

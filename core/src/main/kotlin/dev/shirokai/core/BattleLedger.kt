@@ -15,9 +15,10 @@ class BattleLedger(private val store: JsonStore, private val rewards: RewardEngi
     fun finish(id: UUID, outcome: Outcome, context: PlayerContext, now: Long): PlayerProgress {
         val session = sessions[id] ?: error("Batalha desconhecida")
         require(session.player == context.uuid)
+        val effectiveOutcome = if (outcome == Outcome.FLED) Outcome.LOSS else outcome
         val result = store.read(store.resolutionPath(id), BattleResolution::class.java) ?: BattleResolution(
-            session.copy(outcome = outcome, state = BattleState.RESULT_CONFIRMED), outcome, now,
-            rewards.select(session, outcome, context, now)
+            session.copy(outcome = effectiveOutcome, state = BattleState.RESULT_CONFIRMED), effectiveOutcome, now,
+            rewards.select(session, effectiveOutcome, context, now)
         ).also { store.write(store.resolutionPath(id), it) }
         val progress = apply(result, context.progress)
         context.progress.apply {
@@ -43,6 +44,11 @@ class BattleLedger(private val store: JsonStore, private val rewards: RewardEngi
             trainer.lastBattle = result.finished
             if (result.outcome != Outcome.ABORTED) {
                 trainer.cooldowns[session.difficulty.id] = Math.addExact(result.finished, Math.multiplyExact(session.difficulty.cooldownSeconds, 1000))
+            }
+            session.trainer.route?.let { route ->
+                if (result.outcome == Outcome.WIN && route.missing(progress, result.finished) == null) {
+                    route.recordWin(progress, result.finished)
+                }
             }
             result.deliveries.forEach { d ->
                 progress.deliveries.putIfAbsent(d.id, d)

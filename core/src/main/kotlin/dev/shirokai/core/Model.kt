@@ -112,11 +112,14 @@ data class Trainer(
     val automaticDifficulty: Boolean = false,
     val difficulties: List<Difficulty> = listOf(Difficulty()),
     val dialogues: Map<String, List<String>> = DEFAULT_DIALOGUES,
-    val schemaVersion: Int = 1
+    val schemaVersion: Int = 1,
+    val route: PveRoute? = null
 ) {
     fun validate() {
         require(schemaVersion == 1) { "Versão de configuração não suportada: $schemaVersion" }
         require(validId(id)) { "ID inválido" }
+        route?.validate()
+        if (route != null) require(difficulties.size == 1 && difficulties.single().team.isNotEmpty())
         require(name.isNotBlank() && name.length <= 80 && name.none { it == '\n' || it == '\r' })
         require(difficulties.isNotEmpty() && difficulties.map { it.id }.distinct().size == difficulties.size)
         difficulties.forEach { d ->

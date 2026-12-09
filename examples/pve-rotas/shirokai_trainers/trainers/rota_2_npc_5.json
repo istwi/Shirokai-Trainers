@@ -1,0 +1,252 @@
+{
+  "id": "rota_2_npc_5",
+  "name": "Rota 2 • Líder da rota",
+  "enabled": true,
+  "simultaneous": true,
+  "gym": false,
+  "automaticDifficulty": false,
+  "schemaVersion": 1,
+  "route": {
+    "number": 2,
+    "step": 5,
+    "cooldownSeconds": 10800,
+    "experienceMultiplier": 1.5
+  },
+  "difficulties": [
+    {
+      "id": "normal",
+      "team": [
+        {
+          "species": "cobblemon:arcanine",
+          "level": 62,
+          "ivs": {
+            "hp": 20,
+            "attack": 20,
+            "defence": 20,
+            "special_attack": 20,
+            "special_defence": 20,
+            "speed": 20
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 80,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 48
+          },
+          "nature": "adamant",
+          "ability": "intimidate",
+          "moves": [
+            "ragingfury",
+            "thrash",
+            "superpower",
+            "flareblitz"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:sitrus_berry"
+        },
+        {
+          "species": "cobblemon:gardevoir",
+          "level": 62,
+          "ivs": {
+            "hp": 20,
+            "attack": 20,
+            "defence": 20,
+            "special_attack": 20,
+            "special_defence": 20,
+            "speed": 20
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 80,
+            "special_defence": 0,
+            "speed": 48
+          },
+          "nature": "modest",
+          "ability": "synchronize",
+          "moves": [
+            "synchronoise",
+            "mistyexplosion",
+            "hyperbeam",
+            "futuresight"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:oran_berry"
+        },
+        {
+          "species": "cobblemon:lucario",
+          "level": 63,
+          "ivs": {
+            "hp": 20,
+            "attack": 20,
+            "defence": 20,
+            "special_attack": 20,
+            "special_defence": 20,
+            "speed": 20
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 80,
+            "special_defence": 0,
+            "speed": 48
+          },
+          "nature": "modest",
+          "ability": "steadfast",
+          "moves": [
+            "steelbeam",
+            "focusblast",
+            "hyperbeam",
+            "flashcannon"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:oran_berry"
+        },
+        {
+          "species": "cobblemon:ampharos",
+          "level": 64,
+          "ivs": {
+            "hp": 20,
+            "attack": 20,
+            "defence": 20,
+            "special_attack": 20,
+            "special_defence": 20,
+            "speed": 20
+          },
+          "evs": {
+            "hp": 48,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 80,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "modest",
+          "ability": "static",
+          "moves": [
+            "zapcannon",
+            "meteorbeam",
+            "hyperbeam",
+            "thunder"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:sitrus_berry"
+        },
+        {
+          "species": "cobblemon:snorlax",
+          "level": 64,
+          "ivs": {
+            "hp": 20,
+            "attack": 20,
+            "defence": 20,
+            "special_attack": 20,
+            "special_defence": 20,
+            "speed": 20
+          },
+          "evs": {
+            "hp": 48,
+            "attack": 80,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "adamant",
+          "ability": "immunity",
+          "moves": [
+            "skullbash",
+            "superpower",
+            "steelroller",
+            "selfdestruct"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:sitrus_berry"
+        },
+        {
+          "species": "cobblemon:gyarados",
+          "level": 65,
+          "ivs": {
+            "hp": 20,
+            "attack": 20,
+            "defence": 20,
+            "special_attack": 20,
+            "special_defence": 20,
+            "speed": 20
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 80,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 48
+          },
+          "nature": "adamant",
+          "ability": "intimidate",
+          "moves": [
+            "aquatail",
+            "bounce",
+            "thrash",
+            "waterfall"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:sitrus_berry"
+        }
+      ],
+      "requirements": {},
+      "cooldownSeconds": 0,
+      "skill": 2,
+      "battleRules": [
+        "Bag Clause"
+      ],
+      "lossRewards": [],
+      "winRewards": [
+        {
+          "id": "premios_vitoria",
+          "mode": "INDEPENDENT",
+          "rewards": [
+            {
+              "id": "dollars",
+              "kind": "COMMAND",
+              "value": "eco deposit 9000 impactor:dollars %player%",
+              "amount": 1,
+              "enabled": true,
+              "chance": 100,
+              "weight": 1,
+              "repeatable": true,
+              "required_scoreboard": {},
+              "required_previous_victories": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": {
+    "first": [
+      "&ePronto para a Rota PvE?"
+    ],
+    "start": [
+      "&eVamos batalhar!"
+    ],
+    "win": [
+      "&aVitória registrada!"
+    ],
+    "loss": [
+      "&cTente novamente."
+    ],
+    "cooldown": [
+      "&cAguarde a recarga da rota."
+    ],
+    "rematch": [
+      "&eVamos batalhar novamente!"
+    ],
+    "requirements": [
+      "&cConclua os desafios anteriores."
+    ]
+  }
+}

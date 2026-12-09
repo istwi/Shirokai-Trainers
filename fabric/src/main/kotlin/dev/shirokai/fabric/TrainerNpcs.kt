@@ -26,6 +26,7 @@ import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents
 class TrainerNpcs(private val mod: ShirokaiTrainers) {
     private val path = mod.store.root.resolve("npcs.json")
     var records: Map<String, TrainerNpc> = emptyMap(); private set
+    val dialogues = NpcDialogues(mod, this)
     private data class Selection(val id: String?, val trainer: String?, val expires: Long)
     private val selections = mutableMapOf<UUID, Selection>()
     private val clickTimes = mutableMapOf<UUID, Long>()
@@ -35,10 +36,19 @@ class TrainerNpcs(private val mod: ShirokaiTrainers) {
     private val skinDownloads = ThreadPoolExecutor(2, 2, 0L, TimeUnit.SECONDS, ArrayBlockingQueue<Runnable>(16),
         java.util.concurrent.ThreadFactory { task -> Thread(task, "Shirokai-Skins").apply { isDaemon = true } })
 
-    fun load() {
+    data class Configuration(val records: Map<String, TrainerNpc>, val dialogues: Map<String, NpcDialogue>)
+    fun readConfiguration(): Configuration {
         val registry = mod.store.read(path, NpcRegistry::class.java) { it.validate() } ?: NpcRegistry()
-        records = registry.npcs.associateBy { it.id }
+        val nextRecords = registry.npcs.associateBy { it.id }
+        val nextDialogues = dialogues.readDefinitions()
+        dialogues.validateBindings(nextRecords, nextDialogues)
+        return Configuration(nextRecords, nextDialogues)
     }
+    fun installConfiguration(next: Configuration) {
+        records = next.records
+        dialogues.install(next.dialogues)
+    }
+    fun load() = installConfiguration(readConfiguration())
     private fun commit(next: Map<String, TrainerNpc>) {
         val registry = NpcRegistry(npcs = next.values.toList()); registry.validate()
         mod.store.write(path, registry); records = next
@@ -50,6 +60,7 @@ class TrainerNpcs(private val mod: ShirokaiTrainers) {
     private fun trainer(id: String) { require(id in mod.trainers) { "Treinador inexistente: $id" } }
 
     fun register() {
+        dialogues.register()
         ServerLifecycleEvents.SERVER_STOPPING.register {
             skinsClosed = true; skinRequests.clear(); skinDownloads.shutdownNow()
         }
@@ -95,6 +106,14 @@ class TrainerNpcs(private val mod: ShirokaiTrainers) {
                     player.sendSystemMessage(Component.literal("§aVínculo atualizado."))
                 } else if (linked != null) {
                     require(!linked.removed) { "NPC removido; aguardando limpeza da entidade" }
+                    if (linked.dialogue != null) {
+                        val now = System.currentTimeMillis()
+                        if (now - (clickTimes[player.uuid] ?: 0L) >= 750) {
+                            clickTimes[player.uuid] = now
+                            dialogues.open(player, linked, entity)
+                        }
+                        return@register InteractionResult.SUCCESS
+                    }
                     if (linked.trainer == null) {
                         require(player.isAlive && !player.isSpectator) { "Não é possível interagir nesse estado" }
                         val now = System.currentTimeMillis()
@@ -125,14 +144,15 @@ class TrainerNpcs(private val mod: ShirokaiTrainers) {
             InteractionResult.SUCCESS
         }
     }
-    fun challenge(player: ServerPlayer, id: String, uuid: UUID) {
+    fun challenge(player: ServerPlayer, id: String, uuid: UUID) = dialogueBattle(player, id, uuid, null)
+    fun dialogueBattle(player: ServerPlayer, id: String, uuid: UUID, selectedTrainer: String?) {
         val r = record(id)
         require(r.entity == uuid) { "Vínculo alterado; clique novamente" }
-        val trainerId = r.trainer ?: error("NPC sem treinador vinculado")
+        val trainerId = selectedTrainer ?: r.trainer ?: error("NPC sem treinador vinculado")
         val entity = player.serverLevel().getEntity(uuid) as? NPCEntity ?: error("NPC indisponível neste mundo")
         require(!entity.isInBattle()) { "NPC ocupado em batalha nativa" }
         require(entity.isAlive && entity.distanceToSqr(player) <= 64.0) { "Aproxime-se do NPC" }
-        mod.challenge(player, trainerId, null)
+        mod.challenge(player, trainerId, null, entity)
     }
     private fun entity(r: TrainerNpc): NPCEntity {
         // Never construct a replacement, even if the indexed chunk no longer contains this UUID.
@@ -157,8 +177,9 @@ class TrainerNpcs(private val mod: ShirokaiTrainers) {
             "", "help" -> source.sendSystemMessage(Component.literal(HELP))
             "menu" -> TrainerMenus(mod).npcs(source.playerOrException)
             "list" -> source.sendSystemMessage(Component.literal(records.values.joinToString("\n") {
-                "${it.id} → ${it.trainer ?: if (it.clickCommand != null) "comando (${it.clickCommand?.executor})" else "sem vínculo"} [${if (it.removed) "removido" else if (it.owned) "próprio" else "externo"}] ${it.dimension} (${it.x}, ${it.y}, ${it.z})"
+                "${it.id} → ${it.dialogue?.let { dialogue -> "diálogo ($dialogue)" } ?: it.trainer ?: if (it.clickCommand != null) "comando (${it.clickCommand?.executor})" else "sem vínculo"} [${if (it.removed) "removido" else if (it.owned) "próprio" else "externo"}] ${it.dimension} (${it.x}, ${it.y}, ${it.z})"
             }.ifEmpty { "Nenhum NPC registrado" }))
+            "reload" -> { load(); source.sendSystemMessage(Component.literal("NPCs e diálogos recarregados sem recriar entidades.")) }
             "classes" -> source.sendSystemMessage(Component.literal(NPCClasses.classes.joinToString { it.id.toString() }))
             "cancel" -> selections.remove(source.playerOrException.uuid)
             "select" -> {
@@ -194,6 +215,24 @@ class TrainerNpcs(private val mod: ShirokaiTrainers) {
                 val status = runCatching { entity(r).let { "classe=${it.npc.id}, recurso=${it.resourceIdentifier}, aspectos=${it.aspects}" } }
                     .getOrElse { it.message.orEmpty() }
                 source.sendSystemMessage(Component.literal(mod.gson.toJson(r) + "\n" + status))
+            }
+            "dialogue" -> {
+                val r = record(id)
+                val dialogue = value.takeUnless { it == "off" }
+                require(dialogue == null || dialogue in dialogues.definitions) { "Diálogo inexistente; use dialogue-list ou dialogue-create" }
+                put(r.copy(dialogue = dialogue))
+                source.sendSystemMessage(Component.literal(if (dialogue == null) "Diálogo desativado; comportamento anterior restaurado." else "Diálogo $dialogue vinculado a $id."))
+            }
+            "dialogue-create" -> {
+                dialogues.create(id, value)
+                source.sendSystemMessage(Component.literal("Diálogo $id criado em config/shirokai_trainers/dialogues/$id.json."))
+            }
+            "dialogue-reload" -> {
+                dialogues.reload(); source.sendSystemMessage(Component.literal("Diálogos recarregados."))
+            }
+            "dialogue-list" -> source.sendSystemMessage(Component.literal(dialogues.definitions.keys.sorted().joinToString(", ")))
+            "dialogue-preview" -> {
+                val r = record(id); dialogues.open(source.playerOrException, r, entity(r))
             }
             "command" -> {
                 val r = record(id)
@@ -360,6 +399,11 @@ class TrainerNpcs(private val mod: ShirokaiTrainers) {
             /traineradmin npc create-command <npc>
             /traineradmin npc command <npc> player|console <comando sem />
             /traineradmin npc clear-command <npc>
+            /traineradmin npc dialogue <npc> <dialogo|off>
+            /traineradmin npc dialogue-create <dialogo> merchant|battle
+            /traineradmin npc dialogue-reload | dialogue-list
+            /traineradmin npc reload
+            /traineradmin npc dialogue-preview <npc>
             /traineradmin npc unselect|cancel
             /traineradmin npc show|unlink|remove|move <npc>
             /traineradmin npc link <npc> <treinador>

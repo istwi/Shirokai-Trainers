@@ -5,6 +5,7 @@ import kotlin.random.Random
 class RewardEngine(private val random: Random = Random.Default) {
     fun select(session: BattleSession, outcome: Outcome, context: PlayerContext, now: Long): List<Delivery> {
         if (outcome != Outcome.WIN && outcome != Outcome.LOSS) return emptyList()
+        if (session.trainer.route != null && (outcome != Outcome.WIN || session.trainer.route.missing(context.progress, now) != null)) return emptyList()
         val groups = if (outcome == Outcome.WIN) session.difficulty.winRewards else session.difficulty.lossRewards
         val previousWins = context.progress.trainers[session.trainer.id]?.wins ?: 0
         return groups.flatMap { group ->

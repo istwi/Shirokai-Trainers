@@ -14,11 +14,13 @@ data class TrainerNpc(
     val confirmation: String = "Confirmar desafio",
     val confirm: Boolean = true,
     val removed: Boolean = false,
-    val clickCommand: NpcClickCommand? = null
+    val clickCommand: NpcClickCommand? = null,
+    val dialogue: String? = null
 ) {
     fun validate() {
         require(trainer == null || clickCommand == null) { "NPC de batalha não pode ter comando de clique" }
         clickCommand?.validate()
+        require(dialogue == null || validId(dialogue)) { "ID de diálogo inválido" }
         requireNotNull(entity) { "UUID de entidade ausente" }
         require(validId(id) && (trainer == null || validId(trainer))) { "ID de NPC/treinador inválido" }
         require(dimension.matches(Regex("[a-z0-9_.-]+:[a-z0-9/._-]+"))) { "Dimensão inválida" }

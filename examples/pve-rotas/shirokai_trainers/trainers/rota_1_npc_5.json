@@ -1,0 +1,246 @@
+{
+  "id": "rota_1_npc_5",
+  "name": "Rota 1 • Líder da rota",
+  "enabled": true,
+  "simultaneous": true,
+  "gym": false,
+  "automaticDifficulty": false,
+  "schemaVersion": 1,
+  "route": {
+    "number": 1,
+    "step": 5,
+    "cooldownSeconds": 3600,
+    "experienceMultiplier": 1.25
+  },
+  "difficulties": [
+    {
+      "id": "normal",
+      "team": [
+        {
+          "species": "cobblemon:flaaffy",
+          "level": 40,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "static",
+          "moves": [
+            "discharge",
+            "thundershock",
+            "powergem",
+            "takedown"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:pidgeotto",
+          "level": 41,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "keeneye",
+          "moves": [
+            "wingattack",
+            "tackle",
+            "quickattack",
+            "gust"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:wartortle",
+          "level": 42,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "torrent",
+          "moves": [
+            "waterpulse",
+            "watergun",
+            "bubble",
+            "aquatail"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:kadabra",
+          "level": 43,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "synchronize",
+          "moves": [
+            "psychic",
+            "psyshock",
+            "psybeam",
+            "confusion"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:charmeleon",
+          "level": 44,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "blaze",
+          "moves": [
+            "flamethrower",
+            "flameburst",
+            "ember",
+            "firefang"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:ivysaur",
+          "level": 45,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "overgrow",
+          "moves": [
+            "powerwhip",
+            "seedbomb",
+            "razorleaf",
+            "vinewhip"
+          ],
+          "shiny": false
+        }
+      ],
+      "requirements": {},
+      "cooldownSeconds": 0,
+      "skill": 1,
+      "battleRules": [
+        "Bag Clause"
+      ],
+      "lossRewards": [],
+      "winRewards": [
+        {
+          "id": "premios_vitoria",
+          "mode": "INDEPENDENT",
+          "rewards": [
+            {
+              "id": "dollars",
+              "kind": "COMMAND",
+              "value": "eco deposit 7000 impactor:dollars %player%",
+              "amount": 1,
+              "enabled": true,
+              "chance": 100,
+              "weight": 1,
+              "repeatable": true,
+              "required_scoreboard": {},
+              "required_previous_victories": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": {
+    "first": [
+      "&ePronto para a Rota PvE?"
+    ],
+    "start": [
+      "&eVamos batalhar!"
+    ],
+    "win": [
+      "&aVitória registrada!"
+    ],
+    "loss": [
+      "&cTente novamente."
+    ],
+    "cooldown": [
+      "&cAguarde a recarga da rota."
+    ],
+    "rematch": [
+      "&eVamos batalhar novamente!"
+    ],
+    "requirements": [
+      "&cConclua os desafios anteriores."
+    ]
+  }
+}

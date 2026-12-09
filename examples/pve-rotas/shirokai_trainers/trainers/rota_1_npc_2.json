@@ -1,0 +1,217 @@
+{
+  "id": "rota_1_npc_2",
+  "name": "Rota 1 • Planta",
+  "enabled": true,
+  "simultaneous": true,
+  "gym": false,
+  "automaticDifficulty": false,
+  "schemaVersion": 1,
+  "route": {
+    "number": 1,
+    "step": 2,
+    "cooldownSeconds": 3600,
+    "experienceMultiplier": 1.25
+  },
+  "difficulties": [
+    {
+      "id": "normal",
+      "team": [
+        {
+          "species": "cobblemon:budew",
+          "level": 28,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "naturalcure",
+          "moves": [
+            "megadrain",
+            "absorb",
+            "worryseed",
+            "stunspore"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:oddish",
+          "level": 28,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "chlorophyll",
+          "moves": [
+            "gigadrain",
+            "megadrain",
+            "acid",
+            "absorb"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:bellsprout",
+          "level": 29,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "chlorophyll",
+          "moves": [
+            "vinewhip",
+            "acid",
+            "knockoff",
+            "wrap"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:skiploom",
+          "level": 29,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "chlorophyll",
+          "moves": [
+            "acrobatics",
+            "bulletseed",
+            "megadrain",
+            "absorb"
+          ],
+          "shiny": false
+        },
+        {
+          "species": "cobblemon:shroomish",
+          "level": 30,
+          "ivs": {
+            "hp": 10,
+            "attack": 10,
+            "defence": 10,
+            "special_attack": 10,
+            "special_defence": 10,
+            "speed": 10
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 0
+          },
+          "nature": "hardy",
+          "ability": "effectspore",
+          "moves": [
+            "gigadrain",
+            "megadrain",
+            "absorb",
+            "headbutt"
+          ],
+          "shiny": false
+        }
+      ],
+      "requirements": {},
+      "cooldownSeconds": 0,
+      "skill": 1,
+      "battleRules": [
+        "Bag Clause"
+      ],
+      "lossRewards": [],
+      "winRewards": [
+        {
+          "id": "premios_vitoria",
+          "mode": "INDEPENDENT",
+          "rewards": [
+            {
+              "id": "dollars",
+              "kind": "COMMAND",
+              "value": "eco deposit 4000 impactor:dollars %player%",
+              "amount": 1,
+              "enabled": true,
+              "chance": 100,
+              "weight": 1,
+              "repeatable": true,
+              "required_scoreboard": {},
+              "required_previous_victories": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": {
+    "first": [
+      "&ePronto para a Rota PvE?"
+    ],
+    "start": [
+      "&eVamos batalhar!"
+    ],
+    "win": [
+      "&aVitória registrada!"
+    ],
+    "loss": [
+      "&cTente novamente."
+    ],
+    "cooldown": [
+      "&cAguarde a recarga da rota."
+    ],
+    "rematch": [
+      "&eVamos batalhar novamente!"
+    ],
+    "requirements": [
+      "&cConclua os desafios anteriores."
+    ]
+  }
+}

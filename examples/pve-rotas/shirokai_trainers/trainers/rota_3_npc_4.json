@@ -1,0 +1,253 @@
+{
+  "id": "rota_3_npc_4",
+  "name": "Rota 3 • Bulky Offense",
+  "enabled": true,
+  "simultaneous": true,
+  "gym": false,
+  "automaticDifficulty": false,
+  "schemaVersion": 1,
+  "route": {
+    "number": 3,
+    "step": 4,
+    "cooldownSeconds": 28800,
+    "experienceMultiplier": 1.75
+  },
+  "difficulties": [
+    {
+      "id": "normal",
+      "team": [
+        {
+          "species": "cobblemon:dragapult",
+          "level": 83,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 128,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 128
+          },
+          "nature": "timid",
+          "ability": "infiltrator",
+          "moves": [
+            "dracometeor",
+            "shadowball",
+            "flamethrower",
+            "uturn"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:choice_specs"
+        },
+        {
+          "species": "cobblemon:gliscor",
+          "level": 83,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 128,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 128,
+            "speed": 0
+          },
+          "nature": "careful",
+          "ability": "poisonheal",
+          "moves": [
+            "protect",
+            "toxic",
+            "earthquake",
+            "spikes"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:toxic_orb"
+        },
+        {
+          "species": "cobblemon:ogerpon",
+          "level": 84,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 128,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 128
+          },
+          "nature": "jolly",
+          "ability": "waterabsorb",
+          "moves": [
+            "ivycudgel",
+            "hornleech",
+            "uturn",
+            "knockoff"
+          ],
+          "shiny": false,
+          "form": "Wellspring",
+          "heldItem": "cobblemon:life_orb"
+        },
+        {
+          "species": "cobblemon:ironcrown",
+          "level": 85,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 128,
+            "special_defence": 0,
+            "speed": 128
+          },
+          "nature": "timid",
+          "ability": "quarkdrive",
+          "moves": [
+            "tachyoncutter",
+            "psychic",
+            "voltswitch",
+            "focusblast"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:assault_vest"
+        },
+        {
+          "species": "cobblemon:tinglu",
+          "level": 86,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 128,
+            "attack": 0,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 128,
+            "speed": 0
+          },
+          "nature": "careful",
+          "ability": "vesselofruin",
+          "moves": [
+            "spikes",
+            "earthquake",
+            "ruination",
+            "whirlwind"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:leftovers"
+        },
+        {
+          "species": "cobblemon:kingambit",
+          "level": 86,
+          "ivs": {
+            "hp": 25,
+            "attack": 25,
+            "defence": 25,
+            "special_attack": 25,
+            "special_defence": 25,
+            "speed": 25
+          },
+          "evs": {
+            "hp": 0,
+            "attack": 128,
+            "defence": 0,
+            "special_attack": 0,
+            "special_defence": 0,
+            "speed": 128
+          },
+          "nature": "adamant",
+          "ability": "supremeoverlord",
+          "moves": [
+            "swordsdance",
+            "kowtowcleave",
+            "suckerpunch",
+            "ironhead"
+          ],
+          "shiny": false,
+          "heldItem": "cobblemon:black_glasses"
+        }
+      ],
+      "requirements": {},
+      "cooldownSeconds": 0,
+      "skill": 4,
+      "battleRules": [
+        "Bag Clause"
+      ],
+      "lossRewards": [],
+      "winRewards": [
+        {
+          "id": "premios_vitoria",
+          "mode": "INDEPENDENT",
+          "rewards": [
+            {
+              "id": "dollars",
+              "kind": "COMMAND",
+              "value": "eco deposit 11000 impactor:dollars %player%",
+              "amount": 1,
+              "enabled": true,
+              "chance": 100,
+              "weight": 1,
+              "repeatable": true,
+              "required_scoreboard": {},
+              "required_previous_victories": {}
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "dialogues": {
+    "first": [
+      "&ePronto para a Rota PvE?"
+    ],
+    "start": [
+      "&eVamos batalhar!"
+    ],
+    "win": [
+      "&aVitória registrada!"
+    ],
+    "loss": [
+      "&cTente novamente."
+    ],
+    "cooldown": [
+      "&cAguarde a recarga da rota."
+    ],
+    "rematch": [
+      "&eVamos batalhar novamente!"
+    ],
+    "requirements": [
+      "&cConclua os desafios anteriores."
+    ]
+  }
+}
