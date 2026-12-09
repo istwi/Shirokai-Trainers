@@ -50,7 +50,12 @@ class BattleLedger(private val store: JsonStore, private val rewards: RewardEngi
                     Outcome.WIN -> if (route.missing(progress, result.finished) == null) {
                         route.recordWin(progress, result.finished)
                     }
-                    Outcome.LOSS -> progress.trainers[route.key]?.wins = 0
+                    Outcome.LOSS -> progress.trainers.forEach { (key, state) ->
+                        if (key in setOf("pve-route/1", "pve-route/2", "pve-route/3", "pve-route/4")) {
+                            state.wins = 0
+                            state.firstWin = null
+                        }
+                    }
                     else -> Unit
                 }
             }

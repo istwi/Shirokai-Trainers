@@ -48,7 +48,7 @@ class PveRouteTest {
         assertEquals(Int.MAX_VALUE, PveRoute(4, 1, 86400, 2.0).scaleExperience(Int.MAX_VALUE))
     }
 
-    @Test fun fleeingCountsAsDefeatAndRouteCyclesStayIndependent() {
+    @Test fun defeatResetsAllRouteProgressButKeepsExistingCooldowns() {
         val store = JsonStore(root)
         val player = UUID.randomUUID()
         val difficulty = Difficulty(team = listOf(PokemonSpec()), cooldownSeconds = 0)
@@ -74,16 +74,16 @@ class PveRouteTest {
         fight(2, 2, Outcome.LOSS, 3001)
         val afterLoss = store.loadPlayer(player)
         assertEquals(0, afterLoss.trainers["pve-route/2"]?.wins)
-        assertNull(PveRoute(2, 1, 10800, 1.5).missing(afterLoss, 3002))
-        assertEquals("§eDesafie o próximo treinador da Rota Média.",
-            PveRoute(2, 2, 10800, 1.5).missing(afterLoss, 3002))
-        assertEquals(5, afterLoss.trainers["pve-route/1"]?.wins)
-        fight(2, 1, Outcome.WIN, 3003)
-        fight(2, 2, Outcome.FLED, 3004)
-        assertEquals(0, store.loadPlayer(player).trainers["pve-route/2"]?.wins)
+        assertNull(afterLoss.trainers["pve-route/1"]?.firstWin)
+        assertEquals(0, afterLoss.trainers["pve-route/1"]?.wins)
+        assertNotNull(PveRoute(1, 1, 3600, 1.25).missing(afterLoss, 3002))
+        assertEquals("§aDesafie o próximo treinador da Rota Fácil.",
+            PveRoute(2, 1, 10800, 1.5).missing(afterLoss, 3002))
         assertNull(PveRoute(1, 1, 3600, 1.25).missing(store.loadPlayer(player), 3602000))
-        assertEquals("§eDesafie o próximo treinador da Rota Média.",
-            PveRoute(2, 3, 10800, 1.5).missing(store.loadPlayer(player), 3001))
+        fight(1, 1, Outcome.WIN, 3602000)
+        fight(1, 2, Outcome.FLED, 3602001)
+        assertEquals(0, store.loadPlayer(player).trainers["pve-route/1"]?.wins)
+        assertNull(PveRoute(1, 1, 3600, 1.25).missing(store.loadPlayer(player), 3602002))
     }
 
     @Test fun externallySuppliedTeamsLoadThroughProductionJsonStore() {
