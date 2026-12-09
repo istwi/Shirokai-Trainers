@@ -206,8 +206,6 @@ class ShirokaiTrainers : ModInitializer {
                     else -> Outcome.ABORTED
                 }
             } }
-            say(player, t, if (previous == null) "first" else "rematch")
-            say(player, t, "start")
             log.info("Batalha solicitada: {} jogador={} treinador={} dificuldade={} origem={}", session.id, player.uuid, t.id, d.id, origin.uuid)
         }.ifErrored { error ->
             actor.cleanup()
