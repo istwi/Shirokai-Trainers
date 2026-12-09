@@ -4,6 +4,6 @@ plugins {
 }
 allprojects {
     group = "dev.shirokai"
-    version = "0.3.7-pve.2"
+    version = "0.3.7-pve.3"
     repositories { mavenCentral() }
 }

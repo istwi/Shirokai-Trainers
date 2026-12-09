@@ -46,8 +46,12 @@ class BattleLedger(private val store: JsonStore, private val rewards: RewardEngi
                 trainer.cooldowns[session.difficulty.id] = Math.addExact(result.finished, Math.multiplyExact(session.difficulty.cooldownSeconds, 1000))
             }
             session.trainer.route?.let { route ->
-                if (result.outcome == Outcome.WIN && route.missing(progress, result.finished) == null) {
-                    route.recordWin(progress, result.finished)
+                when (result.outcome) {
+                    Outcome.WIN -> if (route.missing(progress, result.finished) == null) {
+                        route.recordWin(progress, result.finished)
+                    }
+                    Outcome.LOSS -> progress.trainers[route.key]?.wins = 0
+                    else -> Unit
                 }
             }
             result.deliveries.forEach { d ->

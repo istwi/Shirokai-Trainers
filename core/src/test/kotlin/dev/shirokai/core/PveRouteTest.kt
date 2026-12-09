@@ -71,6 +71,16 @@ class PveRouteTest {
         assertNotNull(PveRoute(1, 1, 3600, 1.25).missing(firstDone, 2001))
         assertNull(PveRoute(2, 1, 10800, 1.5).missing(firstDone, 2001))
         fight(2, 1, Outcome.WIN, 3000)
+        fight(2, 2, Outcome.LOSS, 3001)
+        val afterLoss = store.loadPlayer(player)
+        assertEquals(0, afterLoss.trainers["pve-route/2"]?.wins)
+        assertNull(PveRoute(2, 1, 10800, 1.5).missing(afterLoss, 3002))
+        assertEquals("§eDesafie o próximo treinador da Rota Média.",
+            PveRoute(2, 2, 10800, 1.5).missing(afterLoss, 3002))
+        assertEquals(5, afterLoss.trainers["pve-route/1"]?.wins)
+        fight(2, 1, Outcome.WIN, 3003)
+        fight(2, 2, Outcome.FLED, 3004)
+        assertEquals(0, store.loadPlayer(player).trainers["pve-route/2"]?.wins)
         assertNull(PveRoute(1, 1, 3600, 1.25).missing(store.loadPlayer(player), 3602000))
         assertEquals("§eDesafie o próximo treinador da Rota Média.",
             PveRoute(2, 3, 10800, 1.5).missing(store.loadPlayer(player), 3001))
