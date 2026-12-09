@@ -63,7 +63,11 @@ object PokemonAdapter {
         validate(spec)
         return PokemonProperties().apply {
             species = spec.species
-            form = spec.form
+            // Cobblemon's PokemonProperties matches formOnlyShowdownId, not FormData.name.
+            form = spec.form?.let { requested ->
+                (species(spec).forms + species(spec).standardForm)
+                    .first { it.name.equals(requested, true) }.formOnlyShowdownId()
+            }
             level = spec.level
             shiny = spec.shiny
             nature = spec.nature
@@ -74,7 +78,11 @@ object PokemonAdapter {
             evs = EVs().also { values -> PokemonSpec.STATS.forEach { values[Stats.valueOf(it.uppercase())] = spec.evs[it] ?: 0 } }
         }.create().also { pokemon ->
             require(pokemon.species.resourceIdentifier == species(spec).resourceIdentifier)
-            require(spec.form == null || pokemon.form.name.equals(spec.form, true)) { "A forma não foi aplicada" }
+            if (spec.form != null && !pokemon.form.name.equals(spec.form, true)) {
+                pokemon.form = (pokemon.species.forms + pokemon.species.standardForm)
+                    .first { it.name.equals(spec.form, true) }
+            }
+            require(spec.form == null || pokemon.form.name.equals(spec.form, true)) { "A forma não foi aplicada: ${spec.species} ${spec.form}; recebida ${pokemon.form.name}" }
             require(spec.ability == null || pokemon.ability.name == spec.ability) { "Ability não aplicada à espécie/forma" }
             pokemon.heal()
         }

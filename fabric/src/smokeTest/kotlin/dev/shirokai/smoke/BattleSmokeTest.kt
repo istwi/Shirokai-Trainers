@@ -44,6 +44,12 @@ class BattleSmokeTest : ModInitializer {
         Files.deleteIfExists(Path.of("battle-smoke-result.json"))
         ServerLifecycleEvents.SERVER_STARTED.register { s ->
             server = s
+            listOf("rotom" to "Wash", "deoxys" to "Speed", "samurott" to "Hisui",
+                "landorus" to "Therian", "slowking" to "Galar", "ogerpon" to "Wellspring").forEach { (species, form) ->
+                if (!PokemonAdapter.species(PokemonSpec(species = species)).implemented) return@forEach
+                val created = PokemonAdapter.create(PokemonSpec(species = species, form = form))
+                check(created.form.name.equals(form, true)) { "$species $form was not applied" }
+            }
             level = s.allLevels.first { it.dimension().location().toString() == "minecraft:overworld" }
             level.setChunkForced(0, 0, true)
         }
