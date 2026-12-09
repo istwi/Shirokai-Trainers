@@ -17,7 +17,7 @@
     },
     {
       "id": "rotas",
-      "text": "&8São quatro rotas: &aFácil&8, Média, Avançada e Difícil. Derrote os cinco treinadores de cada rota na ordem.",
+      "text": "&8São quatro rotas: &aFácil&8, &eMédia&8, &6Avançada&8 e &cDifícil&8. Derrote os cinco treinadores de cada rota na ordem.",
       "vertical": true,
       "buttons": [
         { "id": "media", "label": "&fQuero a Rota Média", "action": "page", "page": "rota_media" },
@@ -26,7 +26,7 @@
     },
     {
       "id": "rota_media",
-      "text": "&8Para entrar na Média, conclua toda a &aRota Fácil&8. Depois, termine a Média para liberar a Avançada; termine a Avançada para liberar a Difícil.",
+      "text": "&8Para entrar na &eMédia&8, conclua toda a &aRota Fácil&8. Depois, termine a &eMédia&8 para liberar a &6Avançada&8; termine a &6Avançada&8 para liberar a &cDifícil&8.",
       "vertical": true,
       "buttons": [
         { "id": "perda", "label": "&fE se eu perder?", "action": "page", "page": "derrota" },
@@ -35,7 +35,7 @@
     },
     {
       "id": "derrota",
-      "text": "&8Se perder ou fugir em qualquer rota, &cvolta ao primeiro treinador da Rota Fácil&8. Você terá de completar toda a sequência novamente.",
+      "text": "&8Se perder ou fugir em qualquer rota, &cvolta ao primeiro treinador&8 da &aRota Fácil&8. Você terá de completar toda a sequência novamente.",
       "vertical": true,
       "buttons": [
         { "id": "recargas", "label": "&fVer recargas", "action": "page", "page": "recargas" },
@@ -44,7 +44,7 @@
     },
     {
       "id": "recargas",
-      "text": "&8Após uma derrota, espere a recarga para tentar de novo. Fácil: &61 hora&8. Média: &63 horas&8. Avançada: &68 horas&8. Difícil: &624 horas&8.",
+      "text": "&8Após uma derrota, espere a recarga para tentar de novo. &aFácil: 1 hora&8. &eMédia: 3 horas&8. &6Avançada: 8 horas&8. &cDifícil: 24 horas&8.",
       "vertical": true,
       "buttons": [
         { "id": "voltar", "label": "&fVoltar", "action": "page", "page": "inicio" },
