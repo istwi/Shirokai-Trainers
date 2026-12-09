@@ -20,6 +20,7 @@ class NpcDialogues(private val mod: ShirokaiTrainers, private val npcs: TrainerN
     var definitions: Map<String, NpcDialogue> = emptyMap(); private set
     private class Session(val player: ServerPlayer, val npc: NPCEntity, val binding: TrainerNpc, val definition: NpcDialogue) {
         var active: ActiveDialogue? = null
+        val openedAt = System.nanoTime()
         var deadline = System.nanoTime() + TimeUnit.SECONDS.toNanos(definition.timeoutSeconds.toLong())
     }
     private val sessions = mutableMapOf<UUID, Session>()
@@ -105,7 +106,8 @@ class NpcDialogues(private val mod: ShirokaiTrainers, private val npcs: TrainerN
             val active = existing.active
             if (existing.npc === npc && existing.binding == binding && existing.definition == definition &&
                 valid(existing) && active != null && !active.completion.isDone &&
-                DialogueManager.activeDialogues[player.uuid] === active) return
+                DialogueManager.activeDialogues[player.uuid] === active &&
+                System.nanoTime() - existing.openedAt < TimeUnit.SECONDS.toNanos(2)) return
         }
         if (player.containerMenu !== player.inventoryMenu) player.closeContainer()
         sessions[player.uuid]?.let(::retire)
